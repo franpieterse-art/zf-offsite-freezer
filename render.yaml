@@ -10,8 +10,6 @@ services:
         fromDatabase:
           name: freezer-stock
           property: connectionString
-      - key: ADMIN_PASSWORD
-        sync: false
 databases:
   - name: freezer-stock
     plan: basic-256mb

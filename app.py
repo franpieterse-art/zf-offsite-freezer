@@ -1,4 +1,4 @@
-import os, secrets, hmac, json
+import os, json
 from flask import Flask, request, jsonify, send_from_directory
 import psycopg
 app=Flask(__name__,static_folder='public',static_url_path='')
@@ -23,8 +23,6 @@ def stock():
     return jsonify(row[0] if row else {'data':[],'label':'No shared inventory imported yet'})
 @app.post('/api/stock')
 def upload():
-    password=os.environ.get('ADMIN_PASSWORD','')
-    if not password or not hmac.compare_digest(request.headers.get('X-Admin-Password','').encode(),password.encode()): return jsonify(error='Incorrect administrator password'),403
     p=request.get_json(silent=True)
     import math
     if not isinstance(p,dict) or not isinstance(p.get('label'),str) or not isinstance(p.get('data'),list) or not p['data'] or len(p['data'])>100000: return jsonify(error='Invalid inventory'),400
